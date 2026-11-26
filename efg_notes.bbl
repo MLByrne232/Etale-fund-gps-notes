@@ -1,4 +1,4 @@
-\begin{thebibliography}{Gro67}
+\begin{thebibliography}{MRM12}
 
 \bibitem[FC67]{casselsFrohlich67}
 Albrecht Fr{\"o}hlich and John William~Smith Cassels.
@@ -15,6 +15,13 @@ Alexandre Grothendieck.
 Allen Hatcher.
 \newblock {\em Algebraic Topology}.
 \newblock Cambridge University Press, Cambridge, England, December 2001.
+
+\bibitem[MRM12]{mumfordAbelianVarieties2012}
+David Mumford, Chidambaran~Padmanabhan Ramanujam, and Jurij~I. Manin.
+\newblock {\em Abelian Varieties}.
+\newblock Number~5 in Tata {{Institute}} of {{Fundamental Research}} Studies in
+  Mathematics. Hindustan Book Agency, New Delhi, rev. 2. ed., corr. reprint
+  edition, 2012.
 
 \bibitem[Sza09]{szamuely09}
 Tam{\'a}s Szamuely.

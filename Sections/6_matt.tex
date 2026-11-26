@@ -1,0 +1,252 @@
+\linksection{Examples galore}
+\label{sec:6_examples}
+\paragraph{Speaker:} \emph{Matt Byrne}
+
+In this section, we'll give some examples of computing the \'etale fundamental group in some cases where this especially nice. The main tool that we have developed so far that will be of use to us is Theorem \ref{thm:pi_1_is_lim_Aut}. 
+
+\subsection{Smooth complex affine varieties}
+\label{subsec:6_1_varities_etfund}
+We recall that a complex affine variety is an affine scheme of the form $\Spec(\C[x_1, \ldots, x_n]/I)$, where $I$ is a radical ideal, and we say it is \emph{smooth} if its tangent space has the same dimension everywhere. Recall also that, for a SCA variety $S = \Spec(\C[x_1,\ldots, x_n]/(f_1,\ldots,f_m))$, we may identify $S$ (as a set) with the complex submanifold $S^\an$ of $\C^n$ defined to be the common zero locus of $f_1, \ldots, f_m$. We think of $S^\an$ as $S$ with the Euclidean topology.\\
+
+Theorem \ref{thm:fet_iff_sm_and_unr} then tells us that a morphism $\phi : X\to S$ of smooth complex varieties is finite \'etale if and only if $\phi^\an : X^\an \to S^\an$ is a local diffeomorphism, and thus the analytification of every finite \'etale cover is a finite holomorphic cover. To what extent is the converse true? That is, given a finite holomorphic cover $\Psi : X^\an \epi S^\an$, when is $\Psi$ induced by a morphism $\psi:X \epi S$ (which must be finite \'etale if it exists).\\
+
+Luckily the \bemph{Riemann Existence Theorem} can help us here...
+
+\begin{thm}[Riemann Existence Theorem]
+	\label{thm:RET}
+	Every finite holomorphic cover $\Psi : X^\an \epi S^\an$ is of the form $\Psi = \psi^\an$ for some finite \'etale cover $\psi : X \epi S$.
+\end{thm}
+
+\begin{rmk}
+	The original statement of the Riemann Existence Theorem is phrased is about the existence of certain meromorphic functions on Riemann surfaces. This restatement is due to Grauert-Remmert, and is in fact stronger than the classical RET.
+\end{rmk}
+
+\begin{cor}
+	\label{cor:automorphisms}
+	When thought of as set functions, we may identify $\Aut(X/S) = \Aut(X^\an/S^\an)$.
+\end{cor}
+
+Now, if we fix a geometric point $\overline{s} : \Spec(\Omega) \to S$, we again get an associated basepoint $s_0 \in S^\an$. Let $\mathcal{G}_S$ again be the set of based Galois finite \'etale covers of $(S, \overline{s})$, and $\mathcal{G}_S^\an$ the same set now thought of as based finite holomorphic covers of $S^\an$. Theorem \ref{thm:pi_1_is_lim_Aut} and Corollary \ref{cor:automorphisms} then let us compute 
+\[
+	\pi_1^{\et}(S, \ol{s}) \cong \varprojlim_{X \in \mathcal{G}_S} \Aut(X/S) = \varprojlim_{X^{\an} \in \mathcal{G}_S^\an} \Aut(X^\an/S^\an),
+\]
+and by Theorem \ref{thm:RET} the latter is exactly the limit of $\Aut(p)$, where $p$ ranges over all finite Galois covers of $S^\an$. The theory of covering spaces tells us that $\Aut(p) \cong \pi_1(S^\an, s_0)/\im(p_*)$, and that set of subgroups of the form $\im(p_*)$ for a finite Galois cover $p$ is \emph{exactly} the set of all normal, finite index subgroups. Hence we see 
+\[
+	\pi_1^{\et}(S, \ol{s}) \cong \varprojlim_{X^{\an} \in \mathcal{G}_S^\an} \Aut(X^\an/S^\an) = \varprojlim_{N \trianglelefteq_f \pi_1} \pi_1(S^\an, s_0)/N =: \wh{\pi_1}(S^{\an}, s_0).
+\]
+
+This proves the following:
+\begin{thm}
+	\label{thm:efg_of_complex_variety}
+	Let $S$ be a smooth complex affine variety, $\ol{s}$ a geometric point, and $(S^\an, s_0)$ the corresponding based complex manifold. Then the \'etale fundamental group $\pi_1^\et(S, \ol{s})$ is canonically isomorphic to the profinite completion $\wh{\pi_1}(S^\an, s_0)$ of the topological fundamental group of $S^\an$. That is,
+	\[
+		\pi_1^\et(S, \ol{s}) \cong \wh{\pi_1}(S^\an, s_0).
+	\]
+\end{thm}
+
+
+
+
+\subsection{Spectrum of \texorpdfstring{$\Sigma$}{S}-integers}
+\label{subsec:6_2_efg_of_S-integers}
+\paragraph{Note.} We had previously used $S$ to refer to a finite set of primes, but now that we are referring to our base scheme as $S$ I will pivot and denote a finite set of primes by $\Sigma$. This is purely a notational change to avoid confusion.\\
+
+Recall that for a number field $K/\Q$, we can defined its \emph{ring of integers} $\ints_K$ as the integral closure of $\Z$ in $K$. For each finite set $\Sigma$ of primes ideals of $\ints_K$, we can also define the \emph{ring of $\Sigma$-integers} $\ints_{K, \Sigma}$ by inverting all of the primes in $\Sigma$. By the correspondence theorem, we can roughly think of $\Spec(\ints_{K, \Sigma})$ as $\Spec(\ints_K)$ punctured at the primes of $\Sigma$.\\
+
+Recall also that in an extension $L/K$ of number fields, any nonzero prime $\prid \trianglelefteq \ints_K$ of $K$ factorises in $L$ as 
+\[
+	\prid\ints_L = \Prid_1^{e_1} \cdots \Prid_r^{e_r},
+\]
+for some prime ideals $\Prid_i \trianglelefteq \ints_L$ and some nonzero integers $e_i$. If $e_i > 1$ for any $i$, then we say that $\prid$ is \bemph{ramified} at $\prid$ (this corresponds to the morphism $\Spec(\ints_L) \to \Spec(\ints_K)$ being ramified at $\prid$).
+
+\begin{defn}
+	We say that an extension $L/K$ of number fields is said to be \bemph{unramified away from $\Sigma$}, or \bemph{$\Sigma$-unramified}, if all of the primes ramified in $L/K$ are contained in $\Sigma$.
+\end{defn}
+
+\paragraph{Note for number theorists.} This is a nonstandard definition! We haven't said anything about Archimedean ramification.\\
+
+Theorem \ref{thm:fet_covers_of_number_rings} tells us that an extension $L/K$ gives us a finite \'etale cover of $\Spec(\ints_{K, \Sigma})$ if and only if $L/K$ is unramified away from $\Sigma$. In fact, all of the connected finite \'etale covers of $\Spec(\ints_{K, \Sigma})$ are of this form. We will see that the structure of the finite \'etale covers are closely linked to the structure of the $\Sigma$-unramified extensions.\\
+
+Let $S = \Spec(\ints_{K, \Sigma})$, $\ol{s}$ a geometric point of $S$, and for each extension $L/K$ let $\ints_{L,\Sigma}$ denote the $\Sigma'$-integers of $L$, where $\Sigma'$ is the set of primes of $L$ above those in $\Sigma$.
+
+\begin{prop}
+	\label{prop:S-automorphisms_of_Sigma-integers}
+	Every $K$-automorphism $\sigma \in \Aut_K(L)$ of $L$ induces an $S$-automorphism $\sigma_* : \Spec(\ints_{L, \Sigma}) \iso \Spec(\ints_{L, \Sigma})$. The map $\sigma \mapsto \sigma_*$ defines an isomorphism $\Aut_K(L) \iso \Aut_S(\Spec(\ints_{L, \Sigma}))$.
+\end{prop}
+\begin{proof}
+	Any $\sigma \in \Aut_K(L)$ is determined by its restriction to $\ints_{L, \Sigma}$ (in fact. by its restriction to $\ints_L$), which is an automorphism of $\ints_{L, \Sigma}$ as an $\ints_{K, \Sigma}$-algebra, so the restriction map $\Aut_K(L) \iso \Aut_{\ints_{K, \Sigma}}(\ints_{L, \Sigma})$ is an isomorphism. We conclude with the equivalence $\mathbf{AffSch}_S \simeq \mathbf{CAlg}_{\ints_{K,\Sigma}}^\text{op}$.
+\end{proof}
+
+\begin{prop}
+	\label{prop:Galois_iff_Galois}
+	The finite \'etale cover $\phi : \Spec(\ints_{L, \Sigma}) \epi S$ is Galois if and only if $L/K$ is Galois.
+\end{prop}
+\begin{proof}
+	It suffices to note that $\Aut_K(L)$ acts on the fibres of $\phi$, and it is transitive if and only if $L/K$ is Galois (this is a classical theorem of number theory). The definition of $\phi$ being Galois is thus equivalent to $L/K$ being Galois.
+\end{proof}
+
+Fixing an algebraic closure $\ol{K}/K$, we get a geometric point $\ol{s} : \Spec(\ol{K}) \to \Spec(\ints_K)$. Then the Galois based finite \'etale covers of $(S, \ol{s})$ correspond to finite Galois subextensions of $\ol{K}/K$ which are $\Sigma$-unramified. If we let $K_\Sigma$ be the union of all of the $\Sigma$-unramified finite Galois subextensions of $\ol{K}/K$, then we see that $K_\Sigma/K$ is a Galois extension (generally infinite), and its Galois group $G_\Sigma := \Gal(K_\Sigma/K)$ is given by $G_\Sigma = \varprojlim_{L} \Gal(L/K),$ where $L$ ranges over all finite Galois subextensions of $K_\Sigma/K$. The extension $K_\Sigma/K$ is called the \bemph{maximal $\Sigma$-unramified extension} of $K$. Then Theorem \ref{thm:pi_1_is_lim_Aut} gives us
+\[
+	\pi_1^{\et}(S, \ol{s}) \cong \varprojlim_{X \in \mathcal{G}_S} \Aut(X/S) \cong \varprojlim_{L \subseteq K_\Sigma} \Gal(L/K) = G_\Sigma.
+\] 
+\begin{thm}
+	\label{thm:efg_is_Gal}
+	Let $K$ be a number field, and $\Sigma$ a finite set of prime ideals in $K$. Fix an algebraic closure $\ol{K}$ and let $\ol{s}$ be the corresponding geometric point. Then the \'etale fundamental group of $\Spec(\ints_{K,\Sigma})$ at $\ol{s}$ is canonically isomorphic to the Galois group $G_\Sigma$ of the maximal $\Sigma$-unramified subextension $K_\Sigma/K$ of $\ol{K}/K$. That is,
+	\[
+		\pi_1^{\et}(\Spec(\ints_{K, \Sigma}), \ol{s}) \cong G_\Sigma.
+	\]
+\end{thm}
+
+
+
+\subsection{Abelian varieties and their Tate modules}
+\label{subsec:6_3_abelian_varieties}
+In this section we'll see one of the nicest examples; the \'etale fundamental groups of \emph{abelian varieties}. These are extremely well-behaved schemes, and are the darlings of modern number theory. One notable example you may have seen is that of an elliptic curve. We will fix a field $k$.
+
+\begin{defn}
+	A \bemph{$k$-group scheme} is a group object in $\Sch_k$. That is, it is a $k$-scheme $G_{/k}$ along with morphisms 
+	\[
+		\mu : G \times_k G \to G,\qquad \eta : \Spec(k) \to G, \qquad \iota: G \to G
+	\]
+	called \bemph{multiplication}, \bemph{identity}, and \bemph{inversion} satisfying the usual group axioms.
+\end{defn}
+
+\begin{eg} \label{eg:examples_of_group_schemes}
+	\begin{enumerate}[(i)]
+		\item Consider the $k$-algebra $A_n := k[X_{11}, \ldots, X_{ij}, \ldots, X_{nn}]$. We may define a polynomial $D \in A_n$ to be the determinant of the formal matrix $(X_{ij})_{ij}$, or alternatively by the Leibniz formula 
+			\[ D := \sum_{\sigma \in \mathfrak{S}_n} \mathrm{sgn}(\sigma) \prod_{i=1}^n X_{i, \sigma(i)}. \]
+			We then define a Hopf structure on the quotient algebra $\mathcal{S}_n := A_n/(D-1)$ by 
+			\begin{align*}
+				\Delta : \mathcal{S}_n \to \mathcal{S}_n \otimes_k \mathcal{S}_n;&\quad X_{ij} \mapsto \sum_{\nu = 1}^n X_{i \nu} \otimes X_{\nu j},\\
+				\epsilon : \mathcal{S}_n \to k; &\quad X_{ij} \mapsto \delta_{ij},\\
+				\sigma : \mathcal{S}_n \to \mathcal{S}_n; &\quad X_{ij} \mapsto (-1)^{i+j} m_{ji},
+			\end{align*}
+			where $\delta_{ij}$ is the Kronecker delta and $m_{ji}$ is the minor of the formal matrix $(X_{ij})_{ij}$ at $(j,i)$. The spectrum $\SL_n := \Spec(\mathcal{S}_n)$ then gains the structure of a $k$-group scheme induced by the Hopf structure on $\mathcal{S}_n$. This $k$-group scheme is exactly the special linear group, considered a group scheme over $k$;
+		\item More generally, if $\Hopf$ is a $k$-Hopf algebra, then $\Spec(\Hopf)$ becomes an affine $k$-group scheme;
+		\item The scheme $\mu_n := \Spec(k[X]/(X^n-1))$ is naturally a group scheme under multiplication;
+		\item All of the `algebraic' subgroups of $\GL_n$ (including $\GL_n$ itself) are group schemes;
+		\item $\Gm:=\Spec(k[x,x^{-1}])$ is naturally a group scheme under multiplication.
+	\end{enumerate}
+\end{eg}
+
+
+\begin{defn}
+	A connected $k$-group scheme $A_{/k}$ is said to be an \bemph{abelian variety} if any of the following equivalent statements are true:
+	\begin{enumerate}[(i)]
+		\item $A$ is geometrically reduced and proper;
+		\item $A$ is a smooth projective variety;
+		\item $A$ is a smooth complete variety;
+		\item ($k=\C$) $A$ is a projective variety and $A^\an$ is a complex torus.
+	\end{enumerate}
+\end{defn}
+
+\begin{eg}
+	\label{eg:examples_of_abelian_varieties}
+	\begin{enumerate}[(i)]
+		\item An \bemph{elliptic curve} over $k$ is a projective curve of the form 
+			\[
+				E_{/k} := \Proj \left( \frac{k[x,y,z]}{(y^2z - x^3 - axz^2 -bz^3)} \right) \subseteq \PP^2_k
+			\]
+			where $\Proj$ is as defined in Example \ref{eg:abstract_schemes_and_Proj}(ii). Equivalently, $E$ consists of the $[x:y:z] \in \PP^2_k$ such that $y^2z = x^3 + axz^2 + bz^3$. These can be thought of as the plane curve $y^2 = x^3 + ax + b$ along with a point at infinity $O = [0:1:0]$, and they look a bit like those in Figures \ref{fig:elliptic_curves}.
+
+			\begin{figure}[H]
+				\begin{subfigure}{0.45\textwidth}
+					\centering
+					\includegraphics[width=0.65\textwidth]{Images/elliptic_curve.png}
+					\caption{The plane curve $y^2 = x^3 - \frac{33}{10}x + \frac{4}{5}$}
+					\label{fig:elliptic_curve}	
+				\end{subfigure}
+				\begin{subfigure}{0.45\textwidth}
+					\centering
+					\includegraphics[width=0.65\textwidth]{Images/elliptic_curve_2.png}
+					\caption{The plane curve $y^2 = x^3 + 2 x + 4$}
+					\label{fig:elliptic_curve_2}	
+				\end{subfigure}				
+				\caption{The associated plane curves of two elliptic curves}
+				\label{fig:elliptic_curves}
+			\end{figure}
+			Every elliptic curve $E$ carries a natural group scheme structure: for two points $P$ and $Q$ on $E$, their sum $P+Q$ is the third point (counting multiplicity) on the secant line through $P$ and $Q$, and the identity element is the point at infinity $O$. The \bemph{discriminant} of $E$ is $\Delta_E := 4a^3 + 27b^2$, and when $\Delta_E \neq 0$ we see that $E$ is non-singular and thus smooth. Hence when $\Delta_E \neq 0$, we see that $E$ is a smooth projective group scheme, and thus is an abelian variety;
+		\item If $C$ is a smooth curve over $\C$, then its \bemph{Jacobian variety} $J(C) := H^0(\Omega^1_C)^*/H_1(C)$ is an abelian variety. The Jacobian variety is define more generally for smooth curves over any field, and is still an abelian variety;
+		\item A \bemph{complex torus} is a a Lie group of the form $T = \C^g/\Lambda$, where $\Lambda$ is a full rank lattice in $\C^g$. Any skew-symmetric bilinear form $b: \Lambda \times \Lambda \to \Z$ may be extended to a skew-symmetric bilinear form $B : \C^g \times \C^g \to \R$. We say that $b$ is a \bemph{Riemann form} if $B(iu,iv)=B(u,v)$ and the Hermitian form $\langle u,v \rangle := B(iu, v) + iB(u,v)$ is positive definite. If $\Lambda$ admits a Riemann form, we say that $T = \C^g/\Lambda$ is \bemph{polarisable}. In such a case, $T$ is the analytification of an abelian $\C$-variety.\qedhere
+	\end{enumerate}
+\end{eg}
+
+One of the fun facts about abelian varieties is that they are \emph{all} abelian, as the name would suggest.
+
+\begin{prop}
+	Any abelian variety $A_{/k}$ is abelian as a group.
+\end{prop}
+\begin{proof}
+	Omitted; see \cite[\S4, Cor. 2]{mumfordAbelianVarieties2012}.
+\end{proof}
+
+Each abelian variety has associated to it a particularly nice $G_k$-representation called its \emph{Tate module}. These are very useful in number theory, since they have particularly nice arithmetic properties when the object in question is of arithmetis the properties of ic interest.\\
+
+If $\overline{k}/k$ is an algebraic closure, then we define $A(\overline{k})$ the be the collection geometric points $\Spec(\ol{k}) \to A$ (these are the points of $\PP^n_{\ol{k}}$ which satisfy the defining polynomials of $A$). Then the points $A(\ol{k})$ form a group, and the $n$-torsion points $A(\ol{k})[n]$ form a finite group (not immediately obvious!). When $n = m\ell$, we get a natural morphism $A(\ol{k})[n] \to A(\ol{k})[m]$ by multiplication by $\ell$, and so the $A(\ol{k})[n]$ form an inverse system. 
+
+\begin{defn}
+	The \bemph{Tate module} $\mathrm{Ta}(A)$ of an abelian variety $A_{/k}$ is the inverse limit $\mathrm{Ta}(A) := \varprojlim_n A(\ol{k})[n]$.
+\end{defn}
+
+\begin{eg}
+	\label{eg:Ta(E)}
+	Let $E_{/\Q}$ be an elliptic curve. It is \emph{highly} non-trivial that $\mathrm{Ta}(E) \cong \wh{\Z} \times \wh{\Z}$.
+\end{eg}
+
+\begin{prop}
+	Suppose that $k$ is an algebraically closed field, and $A_{/k}$ an abelian $k$-variety. For each $n \in \N$, there is a canonical isomorphism 
+\end{prop}
+
+Now, the properties of abelian varieties make the theory of their finite \'etale covers very nice.
+
+\begin{prop}
+	\label{prop:fet_cover_is_ab_var}
+	Let $A_{/k}$ be an abelian variety, and $\phi : B \epi A$ a finite \'etale cover of $A$. Then $B$ is a smooth projective $k$-variety, and admits a unique group $k$-scheme structure making $\phi$ a morphism of abelian varieties. That is, every finite \'etale cover of an abelian variety is itself an abelian variety.
+\end{prop}
+\begin{proof}
+	Very long, and not particularly interesting. See \cite[Prop. 5.6.8]{szamuely09}.
+\end{proof}
+
+One of the main corollaries of this is that any finite \'etale cover is an \bemph{isogeny}, i.e. is a morphism of abelian varieties with finite kernel. Isogenies are nice because they are \emph{almost} invertible. More precisely, for any isogeny $\phi : B \epi A$ there is another morphism $\psi : A \to B$ and a positive integer $n \in \N$ such that $\phi \circ \psi : A \to A$ is multiplication by $n$. 
+
+\begin{cor}
+	\label{cor:pseuoinverse_fet_cover}
+	Let $A_{/k}$ be an abelian variety and $\phi : B \epi A$ a finite \'etale cover. Then $\phi$ is an isogeny. Consequently, there exists a morphism $\psi : A \to B$ and an integer $n \in \N$ divisible by $\deg(\phi)$ such that the following commutes
+	\[
+		\begin{tikzcd}[column sep=large, row sep=large]
+			A \rar["\psi", dashed] \ar[dr, "n"']	& B \dar["\phi", two heads] \\
+													& A
+		\end{tikzcd}
+	\]
+\end{cor}
+\begin{proof}
+	By Proposition \ref{prop:fet_cover_is_ab_var}, $\phi$ is a surjective morphism of abelian varieties. Let $\eta: \Spec(k) \to A$ be the identity, then $\ker(\phi) = B \times_A \Spec(k)$ is finite, and thus $\phi$ is an isogeny. The latter property follows from facts about isogenies.
+\end{proof}
+
+\begin{cor}
+	\label{cor:n-torsion}
+	Suppose that $k$ is algebraically closed. Let $A_{/k}$ be an abelian variety and $\eta : \Spec(k) \to A$ its identity, now a geometric point. Then $\pi_1^{\et}(A, \eta)/n\pi_1^{\et}(A, \eta) \cong A(k)[n]$ for each $n \in \N$
+\end{cor}
+\begin{proof}
+	We assume that $n$ is coprime to $\mathrm{char}(k)$ for simplicity, see \cite[Theorem 5.6.10]{szamuely09} for the case $\mathrm{char}(k) \mid n$. Clearly the map $n:A \to A$ is smooth, and when $n$ is coprime to $\mathrm{char}(k)$ it is unramified. Thus $n: A \to A$ is finite \'etale. Moreover, the fibre at $\eta : \Spec(k) \to A$ is exactly $A[n]$ whose automorphism group is itself (translations), which may be identified with $A(k)[n]$. Since $A[n]$ is a group, the action of $A(k)[n] = \Aut(A \xrightarrow{n} A)$ on $A[n]$ is clearly transitive (since $a + (b-a) = b$), and so in this case the map $n:A \to A$ is a Galois finite \'etale map with automorphism group $A[n]$. By Corollary \ref{cor:pseuoinverse_fet_cover} every finite \'etale cover of degree dividing $n$ is a quotient of $n:A \to A$, and thus $\pi_1^{\et}(A, \eta)/n\pi_1^{\et}(A, \eta) \cong \Aut(A \xrightarrow{n} A) = A(k)[n]$.
+\end{proof}
+
+Finally, we have essentially shown that...
+
+\begin{thm}
+	\label{thm:efg_abelian_variety_is_Tate_module}
+	The \'etale fundamental group $\pi_1^{\et}(A, \eta)$ of an abelian variety $A_{/k}$ defined over an algebraically closed field $k$ is canonically isomorphic to its full Tate module $\mathrm{Ta}(A)$. Consequently, it is abelian and so a choice of basepoint does not matter. That is,
+	\[
+		\pi_1^{\et}(A) \cong \mathrm{Ta}(A).
+	\]
+\end{thm}
+\begin{proof}
+	Since $\pi_1^{\et}(A, \eta)$ is profinite, we see that $\pi_1^{\et}(A, \eta) = \varprojlim_n \pi_1^{\et}(A, \eta)/n$, and thus by Corollary \ref{cor:n-torsion} we see 
+	\[
+		\pi_1^{\et}(A, \eta) \cong \varprojlim_n A(k)[n] =: \mathrm{Ta}(A). \qedhere
+	\]
+\end{proof}
+
+\begin{eg}
+	Returning to Example \ref{eg:Ta(E)}, if we take a rational elliptic curve $E_{/\Q}$ and base change to $\ol{\Q}$, then $E_{\ol{\Q}}$ has Tate module isomorphic to $\wh{\Z} \times \wh{\Z}$, and thus so too is its \'etale fundamental group.
+\end{eg}

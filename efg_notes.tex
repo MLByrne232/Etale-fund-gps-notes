@@ -11,6 +11,16 @@
 \newcommand{\FinCov}{\mathbf{FinCov}}
 \newcommand{\Fet}{\mathbf{F\acute{e}t}}
 
+
+% back to contents at every section
+\addtocontents{toc}{\protect\hypertarget{toc.top}{}} % new target at the top of the toc
+\newcommand{\linksection}[1]{%
+    \section{#1}%
+    \hyperlink{toc.top}{\textcolor{black!50!white}{\sffamily \small \rotatebox{90}{$\,\Rsh$} \emph{Back to contents}}}%
+    \par\vspace{.15cm} % spacing
+}
+
+
 \begin{document}
 	\maketitle
 
@@ -26,7 +36,7 @@
 		\item \hyperref[sec:3_pi_1_as_Aut(Fib)]{Topological fundamental groups as automorphism groups} (Pierre-Louis)
 		\item \hyperref[sec:4_efg]{Geometric points and the definition of $\pi_1^{\et}$} (Brais)
 		\item \hyperref[sec:5_pro_objects]{The \'etale fundamental group as a profinite group} (Matt)
-		\item Examples (Matt)
+		\item \hyperref[sec:6_examples]{Examples} (Matt)
 		\item Galois theory for finite \'etale covers (Hao)
 		\item Outer Galois actions and further examples (Mark).
 	\end{enumerate}
@@ -37,6 +47,7 @@
 	\include{Sections/3_pierre}		% section 3 	-- classical \pi_1 as an automorphism group
 	\include{Sections/4_brais}		% section 4		-- geometric points and the definition of pi_1^{et}
 	\include{Sections/5_matt}		% section 5		-- étale fundamental groups as profinite groups
+	\include{Sections/6_matt}		% section 6 	-- a bunch of nice examples
 
 	% appendices
 	\appendix
