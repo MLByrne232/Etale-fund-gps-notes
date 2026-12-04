@@ -28,11 +28,11 @@ Luckily the \bemph{Riemann Existence Theorem} can help us here...
 
 Now, if we fix a geometric point $\overline{s} : \Spec(\Omega) \to S$, we again get an associated basepoint $s_0 \in S^\an$. Let $\mathcal{G}_S$ again be the set of based Galois finite \'etale covers of $(S, \overline{s})$, and $\mathcal{G}_S^\an$ the same set now thought of as based finite holomorphic covers of $S^\an$. Theorem \ref{thm:pi_1_is_lim_Aut} and Corollary \ref{cor:automorphisms} then let us compute 
 \[
-	\pi_1^{\et}(S, \ol{s}) \cong \varprojlim_{X \in \mathcal{G}_S} \Aut(X/S) = \varprojlim_{X^{\an} \in \mathcal{G}_S^\an} \Aut(X^\an/S^\an),
+	\pi_1^{\et}(S, \ol{s}) \cong \varprojlim_{X \in \mathcal{G}_S} \Aut(X/S)^\op = \varprojlim_{X^{\an} \in \mathcal{G}_S^\an} \Aut(X^\an/S^\an)^\op,
 \]
-and by Theorem \ref{thm:RET} the latter is exactly the limit of $\Aut(p)$, where $p$ ranges over all finite Galois covers of $S^\an$. The theory of covering spaces tells us that $\Aut(p) \cong \pi_1(S^\an, s_0)/\im(p_*)$, and that set of subgroups of the form $\im(p_*)$ for a finite Galois cover $p$ is \emph{exactly} the set of all normal, finite index subgroups. Hence we see 
+and by Theorem \ref{thm:RET} the latter is exactly the limit of $\Aut(p)^\op$, where $p$ ranges over all finite Galois covers of $S^\an$. The theory of covering spaces tells us that $\Aut(p) \cong \pi_1(S^\an, s_0)/\im(p_*)$, and that set of subgroups of the form $\im(p_*)$ for a finite Galois cover $p$ is \emph{exactly} the set of all normal, finite index subgroups. Hence we see 
 \[
-	\pi_1^{\et}(S, \ol{s}) \cong \varprojlim_{X^{\an} \in \mathcal{G}_S^\an} \Aut(X^\an/S^\an) = \varprojlim_{N \trianglelefteq_f \pi_1} \pi_1(S^\an, s_0)/N =: \wh{\pi_1}(S^{\an}, s_0).
+	\pi_1^{\et}(S, \ol{s}) \cong \varprojlim_{X^{\an} \in \mathcal{G}_S^\an} \Aut(X^\an/S^\an)^\op = \varprojlim_{N \trianglelefteq_f \pi_1} \pi_1(S^\an, s_0)/N =: \wh{\pi_1}(S^{\an}, s_0).
 \]
 
 This proves the following:
@@ -43,6 +43,11 @@ This proves the following:
 		\pi_1^\et(S, \ol{s}) \cong \wh{\pi_1}(S^\an, s_0).
 	\]
 \end{thm}
+
+\begin{eg}
+	\label{eg:pi_1_of_Gm}
+	The scheme $\Gm := \Spec(\C[x,x^{-1}])$ has analytification $\C -\{0\}$, which deformation retracts onto $S^1$. Hence, we may compute $\pi_1(\Gm^\an) \cong \Z$, and thus by Theorem \ref{thm:efg_of_complex_variety} we see $\pi_1^{\et}(\Gm) \cong \wh\Z$.
+\end{eg}
 
 
 
@@ -71,10 +76,10 @@ Let $S = \Spec(\ints_{K, \Sigma})$, $\ol{s}$ a geometric point of $S$, and for e
 
 \begin{prop}
 	\label{prop:S-automorphisms_of_Sigma-integers}
-	Every $K$-automorphism $\sigma \in \Aut_K(L)$ of $L$ induces an $S$-automorphism $\sigma_* : \Spec(\ints_{L, \Sigma}) \iso \Spec(\ints_{L, \Sigma})$. The map $\sigma \mapsto \sigma_*$ defines an isomorphism $\Aut_K(L) \iso \Aut_S(\Spec(\ints_{L, \Sigma}))$.
+	Every $K$-automorphism $\sigma \in \Aut_K(L)$ of $L$ induces an $S$-automorphism $\sigma_* : \Spec(\ints_{L, \Sigma}) \iso \Spec(\ints_{L, \Sigma})$. The map $\sigma \mapsto \sigma_*$ defines an isomorphism $\Aut_K(L) \iso \Aut_S(\Spec(\ints_{L, \Sigma}))^\op$.
 \end{prop}
 \begin{proof}
-	Any $\sigma \in \Aut_K(L)$ is determined by its restriction to $\ints_{L, \Sigma}$ (in fact. by its restriction to $\ints_L$), which is an automorphism of $\ints_{L, \Sigma}$ as an $\ints_{K, \Sigma}$-algebra, so the restriction map $\Aut_K(L) \iso \Aut_{\ints_{K, \Sigma}}(\ints_{L, \Sigma})$ is an isomorphism. We conclude with the equivalence $\mathbf{AffSch}_S \simeq \mathbf{CAlg}_{\ints_{K,\Sigma}}^\text{op}$.
+	Any $\sigma \in \Aut_K(L)$ is determined by its restriction to $\ints_{L, \Sigma}$ (in fact. by its restriction to $\ints_L$), which is an automorphism of $\ints_{L, \Sigma}$ as an $\ints_{K, \Sigma}$-algebra, so the restriction map $\Aut_K(L) \iso \Aut_{\ints_{K, \Sigma}}(\ints_{L, \Sigma})$ is an isomorphism. We conclude with the equivalence $\mathbf{AffSch}_S \simeq \mathbf{CAlg}_{\ints_{K,\Sigma}}^\op$.
 \end{proof}
 
 \begin{prop}
@@ -87,7 +92,7 @@ Let $S = \Spec(\ints_{K, \Sigma})$, $\ol{s}$ a geometric point of $S$, and for e
 
 Fixing an algebraic closure $\ol{K}/K$, we get a geometric point $\ol{s} : \Spec(\ol{K}) \to \Spec(\ints_K)$. Then the Galois based finite \'etale covers of $(S, \ol{s})$ correspond to finite Galois subextensions of $\ol{K}/K$ which are $\Sigma$-unramified. If we let $K_\Sigma$ be the union of all of the $\Sigma$-unramified finite Galois subextensions of $\ol{K}/K$, then we see that $K_\Sigma/K$ is a Galois extension (generally infinite), and its Galois group $G_\Sigma := \Gal(K_\Sigma/K)$ is given by $G_\Sigma = \varprojlim_{L} \Gal(L/K),$ where $L$ ranges over all finite Galois subextensions of $K_\Sigma/K$. The extension $K_\Sigma/K$ is called the \bemph{maximal $\Sigma$-unramified extension} of $K$. Then Theorem \ref{thm:pi_1_is_lim_Aut} gives us
 \[
-	\pi_1^{\et}(S, \ol{s}) \cong \varprojlim_{X \in \mathcal{G}_S} \Aut(X/S) \cong \varprojlim_{L \subseteq K_\Sigma} \Gal(L/K) = G_\Sigma.
+	\pi_1^{\et}(S, \ol{s}) \cong \varprojlim_{X \in \mathcal{G}_S} \Aut(X/S)^\op \cong \varprojlim_{L \subseteq K_\Sigma} \Gal(L/K) = G_\Sigma.
 \] 
 \begin{thm}
 	\label{thm:efg_is_Gal}
@@ -228,7 +233,7 @@ One of the main corollaries of this is that any finite \'etale cover is an \bemp
 	Suppose that $k$ is algebraically closed. Let $A_{/k}$ be an abelian variety and $\eta : \Spec(k) \to A$ its identity, now a geometric point. Then $\pi_1^{\et}(A, \eta)/n\pi_1^{\et}(A, \eta) \cong A(k)[n]$ for each $n \in \N$
 \end{cor}
 \begin{proof}
-	We assume that $n$ is coprime to $\mathrm{char}(k)$ for simplicity, see \cite[Theorem 5.6.10]{szamuely09} for the case $\mathrm{char}(k) \mid n$. Clearly the map $n:A \to A$ is smooth, and when $n$ is coprime to $\mathrm{char}(k)$ it is unramified. Thus $n: A \to A$ is finite \'etale. Moreover, the fibre at $\eta : \Spec(k) \to A$ is exactly $A[n]$ whose automorphism group is itself (translations), which may be identified with $A(k)[n]$. Since $A[n]$ is a group, the action of $A(k)[n] = \Aut(A \xrightarrow{n} A)$ on $A[n]$ is clearly transitive (since $a + (b-a) = b$), and so in this case the map $n:A \to A$ is a Galois finite \'etale map with automorphism group $A[n]$. By Corollary \ref{cor:pseuoinverse_fet_cover} every finite \'etale cover of degree dividing $n$ is a quotient of $n:A \to A$, and thus $\pi_1^{\et}(A, \eta)/n\pi_1^{\et}(A, \eta) \cong \Aut(A \xrightarrow{n} A) = A(k)[n]$.
+	We assume that $n$ is coprime to $\mathrm{char}(k)$ for simplicity, see \cite[Theorem 5.6.10]{szamuely09} for the case $\mathrm{char}(k) \mid n$. Clearly the map $n:A \to A$ is smooth, and when $n$ is coprime to $\mathrm{char}(k)$ it is unramified. Thus $n: A \to A$ is finite \'etale. Moreover, the fibre at $\eta : \Spec(k) \to A$ is exactly $A[n]$ whose automorphism group is itself (translations), which may be identified with $A(k)[n]$. Since $A(k)[n]$ is a group, the action of $A(k)[n] = \Aut(A \xrightarrow{n} A)$ on $A(k)[n]$ is clearly transitive (since $a + (b-a) = b$), and so in this case the map $n:A \to A$ is a Galois finite \'etale map with automorphism group $A(k)[n]$. In particular, $A(k)[n]$ is abelian and thus identifies with its opposite group. By Corollary \ref{cor:pseuoinverse_fet_cover} every finite \'etale cover of degree dividing $n$ is a quotient of $n:A \to A$, and thus $\pi_1^{\et}(A, \eta)/n\pi_1^{\et}(A, \eta) \cong \Aut(A \xrightarrow{n} A) = A(k)[n]$.
 \end{proof}
 
 Finally, we have essentially shown that...

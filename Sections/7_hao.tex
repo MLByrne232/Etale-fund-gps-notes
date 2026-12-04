@@ -1,0 +1,145 @@
+\linksection{Galois theory for finite \'etale covers}
+\label{sec:7_galois_thy_for_FetS}
+\paragraph{Speaker:} \emph{Hao Zhang}
+
+\subsection{Motivation: Grothendieck's Galois theory}
+\label{subsec:7_1_ggt}
+Let $k$ be a field and $\ol{k}/k$ a separable closure, with $S = \Spec(k)$ and $\ol{s} : \Spec(\ol{k}) \to S$ the associated geometric point. The (classical) fundamental theorem of Galois theory (Theorem \ref{thm:FTGT}) tells us that open subgroups of $\Gal(\ol{k}/k)$ correspond to extensions $L/k$ contained in $\ol{k}$. In the language of finite \'etale covers, it tells us that open subgroups of $\pi_1^{\et}(S, \ol{s})$ correspond to connected, finite \'etale covers $X \epi S$ through which $\ol{s}$ factors. Using the fact that the Galois group is profinite, we can rephrase this to result in a theory known as \emph{Grothendieck's Galois Theory}... \\
+
+\begin{defn}
+	The category $\GSet$ consists of (finite) \bemph{$G$-sets}, i.e. finite sets $X$ carrying a continuous left-action of $G$ (i.e. open stabilisers), and whose morphisms are \bemph{$G$-equivariant maps}, i.e. functions $f: X \to Y$ such that $f(gx) = gf(x)$ for all $x \in X$.
+\end{defn}
+
+\begin{prop}[Grothendieck's Galois Theory]
+	\label{prop:ggt}
+	Let $S, \ol{s}$ be as above. We have an equivalence of categories 
+	\[
+		\Hom_k(- , \ol{k}): \textbf{AffF\'et}_S \simeq \GSet[\pi_1^{\et}(S, \ol{s})],
+	\]
+	
+	Under this equivalence:
+	\begin{enumerate}[(i)]
+		\item connected covers correspond to transitive $\pi_1^{\et}(S, \ol{s})$-sets; and
+		\item Galois covers correspond to finite quotients of $\pi_1^{\et}(S, \ol{s})$.
+	\end{enumerate}
+\end{prop}
+
+The aim of this section is to prove a result analogous to this for all of finite \'etale covers of schemes.
+
+
+\subsection{Classical Galois theory for schemes}
+\label{subsec:7_2_classical_Galois_theory_for_schemes}
+We continue with the usual setup: $S$ is a connected scheme, $\ol{s}: \Spec(\Omega) \to S$ a geometric point, and $G = \pi_1^{\et}(S, \ol{s})$. 
+
+\begin{thm}[Galois theory for $\Fet_S$]
+	\label{thm:cgt_fet}
+	The open subgroups $U \leq_o G$ are in correspondence with the connected based finite \'etale covers $\phi_U : (X_U, \ol{x}_U) \epi (S, \ol{s})$. If $U \leq_o V \leq_o G$ are two open subgroups, then there exists a unique lift of $\phi_U : X_U \epi S$ through $\phi_V : X_V \epi S$ sending $\ol{x}_U$ to $\ol{x}_V$. The cover $\phi_U : X_U \epi S$ is Galois if and only if $U$ is a normal subgroup of $G$, and in this case $\Aut(\phi_U) \cong G/U$.
+\end{thm}
+
+To prove this, we'll need a small lemma talking about subcovers.
+
+\begin{lemma}
+	\label{lemma:finite_cgt_fet}
+	Suppose that $\phi : X \epi S$ is a finite \'etale Galois cover and $H \leq \Aut(\phi)$. The quotient space $H \backslash X$ is canonically a scheme with a finite \'etale morphism $\ol{\phi}_H : H \backslash X \epi S$ through which $\phi$ factors, and the quotient map $p : X \epi H \backslash X$ is a finite \'etale Galois cover. Moreover, $\ol{\phi}_H$ is Galois if and only if $H$ is normal in $\Aut(\phi)$, and in such a case we see that $\Aut(\ol{\phi}_H) \cong \Aut(\phi)/H$.
+\end{lemma}
+\begin{proof}[Proof (sketch)]
+	Let $p : X \epi H \backslash X$ be the quotient map. The structure sheaf which $H \backslash X$ carries is given by $(p_* \ints_X)^H$, the $H$-invariant elements of the pushforward sheaf $p_*\ints_X$. This makes $H \backslash X$ a scheme. We can define the morphism $\ol{\phi}_H$ by setting $\ol{\phi}_H(Hx) = \phi(x)$, and one shows that this is a well-defined morphism which is finite \'etale. We see also that the quotient map $p : X \epi H\backslash X$ is a finite \'etale cover by \cite[Lemma 5.3.2]{szamuely09}, and its automorphism group is tautologically $H$. When $H$ is normal, we see that the quotient group $\Aut(\phi)/H$ acts on $\Fib_{\ol{s}}(H\backslash X) = H \backslash \Fib_{\ol{s}}(X)$ transitively, and we can identify an automorphism of $H\backslash X \epi S$ with an element of $\Aut(\phi)/H$. Thus $\ol{\phi}_H$ is Galois with automorphism group $\Aut(\phi)/H$.
+\end{proof}
+
+\pagebreak
+
+\begin{proof}[Proof of Thm. \ref{thm:cgt_fet}]
+	The map $\phi_* : \pi_1^{\et}(X, \ol{x}) \to \pi_1^{\et}(S, \ol{s})$ provides one side of the bijection, so we need only construct finite \'etale covers with given image subgroups. Firstly, the open normal subgroups correspond to finite \'etale Galois covers by definition of $\pi_1^{\et}(S, \ol{s})$, since finite quotients of $\pi_1^{\et}(S, \ol{s})$ are exactly $\Aut(P/S)^\op$ for some based finite \'etale Galois cover $(P, \ol{x}) \epi (S, \ol{s})$. For these Galois covers, we note also by definition that $P_1 \epi S$ lifts through $P_2 \epi S$ if and only if $\Aut(P_1/S) \leq \Aut(P_2/S)$. Let $U \leq_o G$ be an open subgroup, and define 
+	\[
+		U_\triangle := \bigcap_{g \in G} gUg^{-1} \trianglelefteq_c G,
+	\] 
+	which is necessarily a closed normal subgroup of $G$. Since $U$ is open, in particular it is finite index (see Proposition \ref{prop:profinite_subgroups_characterisation}) and thus $U_\triangle$ is an intersection of finitely many open sets, thus is open. Hence $U_\triangle$ is an open normal subgroup of $G$, which thus corresponds to some based finite \'etale Galois cover $p_\triangle : (P_\triangle, \ol{x}_\triangle) \epi (S, \ol{s})$ with automorphism group $G/U_\triangle$. Then $\ol{U}:=U/U_\triangle$ is a subgroup of $G/U_\triangle$, and thus gives us a finite \'etale cover $\phi_U : (X_U, \ol{x}_U) \epi (S, \ol{s})$ by Lemma \ref{lemma:finite_cgt_fet}, where $X_U := \ol{U}\backslash P_\triangle$ and $\ol{x}_U$ is the image of $\ol{x}_\triangle$ in $X_U$. We see that $\phi_U$ is Galois if and only if $U$ is normal in $G$ (in this case, $\ol{U}$ is trivial). One then checks that $\im((\phi_U)_*) = U$, which is essentially by definition of $(\phi_U)_*$ (see the proof of Proposition \ref{prop:map_of_pi_1_et}).
+\end{proof}
+
+\begin{eg}
+	Recall the scheme $\Gm := \Spec(\C[x,x^{-1}])$, which by Example \ref{eg:pi_1_of_Gm} has $\pi_1^{\et}(\Gm) \cong \wh{\Z}$. The only open subgroups of $\wh{\Z}$ are the $n\wh\Z$ for $n \in \N$, and we have already constructed covers $n$-fold finite \'etale covers $\phi_n : \Gm \epi \Gm;\, z \mapsto z^n$. Since $\wh\Z$ is abelian, Theorem \ref{thm:cgt_fet} thus tells us that these are all of the finite \'etale covers of $\Gm$, and that each of these is Galois with automorphism group $\Aut(\phi_n) \cong \wh{\Z}/n\wh{\Z} = \Z/n\Z$.
+\end{eg}
+
+\subsection{Grothendieck's Galois theory for schemes}
+\label{subsec:7_3_Grothendieck_Galois_for_schemes}
+This classical Galois theory for schemes may then be rephrased along the lines of Proposition \ref{prop:ggt}. The point of this section will be to establish this.
+
+% already know the \pi_1^{\et} action on fibre is continuous 
+
+\begin{thm}[Grothendieck]
+	\label{thm:ggt_fet}
+	The geometric fibre functor $\Fib_{\ol{s}}$ induces an equivalence of categories
+	\[
+		\Fib_{\ol{s}} : \Fet_S \simeq \GSet,
+	\]
+	and under this equivalence:
+	\begin{enumerate}[(i)]
+		\item connected covers correspond to transitive $G$-sets; and
+		\item Galois covers correspond to finite quotients of $G$.
+	\end{enumerate}
+\end{thm}
+
+\begin{proof}
+	Let $\mathcal{G}_S = \{p_\alpha : (P_\alpha, \ol{x}_\alpha) \epi (S, \ol{s})\}_\alpha$ denote the inverse system of based finite \'etale Galois covers of $S$. It will suffice to prove this for the transitive case, since every $\GSet$ can be decomposed into its orbits and every finite \'etale cover can be decomposed into its connected components. Suppose that $E \in \GSet$ is transitive, and pick some $e \in E$. Since the action of $G$ on $E$ is continuous, the stabiliser subgroup $U:= \mathrm{Stab}_G(e)$ is an open subgroup, thus corresponds to a finite \'etale cover $X \epi S$. If $e' \in E$ is another element, let $G_{e' \to e}$ denote the set of elements of $G$ sending $e'$ to $e$. Then for any $g \in G_{e' \to e}$ and any $u \in U$, we see that $ug (e') =  u(e) = e$, and if $g' \in G_{e' \to e}$ then $g'g^{-1}(e) = g'(e') = e$. So we see that $G_{e' \to e} = Ug$ is a right-coset of $U$. Consequently, we get a bijection $\kappa : E \approx U\backslash G$ given by $\kappa(e') = G_{e'\to e}$. For essential surjectivity it will thus suffice to show that this bijection is $G$-equivariant, since in this case $U \backslash G = \Fib_{\ol{s}}(X)$. We see that the \emph{left}-action of $G$ on $U \backslash G$ is via $g \cdot Ug' := Ug'g^{-1}$, and 
+	\[
+		\kappa(ge') = G_{ge' \to e} = G_{e' \to e} g^{-1} = \kappa(e) g^{-1},
+	\]
+	which proves essential surjectivity. The correspondence with Galois covers and finite quotients of $G$ is thus clear.
+\end{proof}
+
+
+\subsection{Characterisations of induced homomorphisms}
+\label{subsec:7_4_induced_homs}
+Let $S$ and $S'$ be two connected schemes, and $\ol{s}: \Spec(\Omega) \to S$ and $\ol{s}' : \Spec(\Omega) \to S'$ two geometric points. For every finite \'etale cover $\phi : X \epi S$, we thus get a commutative diagram...
+
+% https://q.uiver.app/#q=WzAsNixbNCw0LCJTIl0sWzAsNCwiUyciXSxbMiwzLCJcXFNwZWMoXFxPbWVnYSkiXSxbNCwxLCJYICJdLFsyLDAsIlggXFx0aW1lc19TIFxcU3BlYyhcXE9tZWdhKSJdLFswLDEsIlggXFx0aW1lc19TIFMnIl0sWzIsMCwiXFxvdmVybGluZXtzfSJdLFsyLDEsIlxcb3ZlcmxpbmV7c30nIiwyXSxbNCw1XSxbNCwzXSxbMywwLCJcXHBoaSIsMCx7InN0eWxlIjp7ImhlYWQiOnsibmFtZSI6ImVwaSJ9fX1dLFsxLDAsIlxccHNpIiwyXSxbNCwyLCIiLDAseyJsYWJlbF9wb3NpdGlvbiI6NzB9XSxbNSwzLCIiLDIseyJsYWJlbF9wb3NpdGlvbiI6NzB9XSxbNSwxLCIiLDIseyJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJlcGkifX19XV0=
+\[\begin{tikzcd}
+	&& {X \times_S \Spec(\Omega)} && \\
+	{X \times_S S'} &&&& {X } \\
+	\\
+	&& {\Spec(\Omega)} \\
+	{S'} &&&& S
+	\arrow[from=1-3, to=2-1]
+	\arrow[from=1-3, to=2-5]
+	\arrow[from=1-3, to=4-3]
+	\arrow[from=2-1, to=2-5, crossing over]
+	\arrow[two heads, from=2-1, to=5-1]
+	\arrow["\phi", two heads, from=2-5, to=5-5]
+	\arrow["{\overline{s}'}"', from=4-3, to=5-1]
+	\arrow["{\overline{s}}", from=4-3, to=5-5]
+	\arrow["\psi"', from=5-1, to=5-5]
+\end{tikzcd}\]
+
+... where all three squares are Cartesian. The fact that $\ol{s} = \psi \circ \ol{s}'$ tells us that $\Fib_{\ol{s}} = \Fib_{\ol{s}'} \circ \mathrm{BC}_{S, S'}$, so we get a bijection
+\[
+	\Fib_{\ol{s}}(X) \approx \Fib_{\ol{s}'}(X \times_S S')
+\]
+compatible with the induced homomorphism $\psi_* : \pi_1^{\et}(S', \ol{s}') \to \pi_1^{\et}(S, \ol{s})$. If we then consider $\Fib_{\ol{s}}(X)$ as a $\pi_1^{\et}(S', \ol{s}')$ set via the induced homomorphism $\psi_*$, we see then that it corresponds to the cover $X \times_S S' \epi S'$, and the extent to which properties of $X \epi S$ transfer to $X \times_S S' \epi S'$ is controlled by properties of $\psi_*$. Our aim then is to relate properties of the map $\psi : S' \to S$ to properties of the induced homomorphism $\psi_*$. This will be done using mostly Theorem \ref{thm:ggt_fet}.
+
+\begin{prop}
+	\label{prop:characterisation_of_psi*}
+	\begin{enumerate}[(i)]
+		\item the induced homomorphism $\psi_*$ is the zero map if and only if, for every connected finite \'etale cover $X \to S$, the finite \'etale cover $X \times_S S' \epi S'$ is a trivial cover;
+		\item the induced homomorphism $\psi_*$ is surjective if and only if, for every connected finite \'etale cover $X \to S$, the finite \'etale cover $X \times_S S' \epi S'$ is connected.
+	\end{enumerate}
+\end{prop}
+\begin{proof}
+	\begin{enumerate}[(i)]
+		\item The `only if' direction is easy: trivial finite \'etale covers correspond to $\pi_1^{\et}(S, \ol{s})$-sets with trivial action, and thus $\psi_*$ has trivial image if and only if every such $X \times_S S' \epi S'$ is trivial. The `if' direction is more nuanced: assume that $\im(\psi_*)$ is nontrivial, and choose $g' \in \pi_1^{\et}(S', \ol{s}')$ such that $\psi_*(g')$ is non-trivial. Since $\pi_1^{\et}(S, \ol{s})$ is profinite, there thus exists some open normal subgroup $U \trianglelefteq_o \pi_1^{\et}(S, \ol{s})$ such that $U\psi_*(g')^{-1} \neq U$, and thus $\psi(g')$ acts non-trivially on $U \backslash \pi_1^{\et}(S, \ol{s})$, so corresponds to a non-trivial cover. For such a cover $X \epi S$, the pullback $X \times_S S' \epi S'$ is not a trivial cover;
+		\item For the `only if' direction, we see that if $\psi_*$ is surjective and $\Fib_{\ol{s}}(X)$ is a transitive $\pi_1^{\et}(S', \ol{s}')$-set, then $\Fib_{\ol{s}}(X)$ becomes a transitive $\pi_1^{\et}(S', \ol{s}')$-set under $\psi_*$, and thus corresponds to a connected cover under Theorem \ref{thm:ggt_fet}. So if $X \epi S$ is connected and $\psi_*$ is surjective, then $X \times_S S' \epi S'$ is connected. For the `if' direction, assume $\psi_*$ is not surjective. Since $\pi_1^{\et}(S', \ol{s}')$ is compact (cf. Proposition \ref{prop:profinite_group_characterisation}), we see $\im(\psi_*)$ is thus a closed proper subgroup of $\pi_1^{\et}(S, \ol{s})$. Thus, there is a proper open subgroup $U \leq_o \pi_1^{\et}(S, \ol{s})$ containing $\im(\psi_*)$, and so $U \backslash \pi_1^{\et}(S, \ol{s})$ is acted on trivially by $\im(\psi_*)$. Hence, $U \backslash \pi_1^{\et}(S, \ol{s})$ is a finite $\pi_1^{\et}(S', \ol{s}')$-set with more than one point and trivial action, so corresponds to a trivial cover with more than one connected component, in particular it is disconnected. \qedhere
+	\end{enumerate}
+\end{proof}
+
+We can then characterise the kernel of $\psi_*$ as follows:
+
+\begin{prop}
+	Let $U' \leq_o \pi_1^{\et}(S', \ol{s}')$ be an open subgroup, and $\phi_{U'} : (X_{U'}, \ol{x}_{U'}) \epi (S', \ol{s}')$ the associated connected based finite \'etale cover. Then $U'$ contains $\ker(\psi_*)$ if and only if there exists a finite \'etale cover $\phi : X \epi S$ and an $S'$-morphism $X_i \to X'$, where $X_i$ is a connected component of $X \times_S S'$.
+\end{prop}
+\begin{proof}
+	Omitted; see \cite[Prop. 5.5.6]{szamuely09}.
+\end{proof}
+
+\begin{cor}
+	The map $\psi_*$ is injective if and only if for every connected finite \'etale cover $X' \to S'$ there exists a finite \'etale cover $X \to S$ and a morphism $X_i \to S$, where $X_i$ is a connected component of $X \times_S S'$. In particular, if every connected finite \'etale cover $X' \to S'$ is a pullback of some connected $X \epi S$, then $\psi_*$ is injective.
+\end{cor}
+
