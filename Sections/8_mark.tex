@@ -35,7 +35,7 @@ where the boundary map $\partial$ is given by $\partial[\gamma] := [\gamma] \cdo
 
 \begin{cor}
 	\label{cor:HES_cover}
-	Suppose that $p : (\wh{X}, \wh{x}_0) \epi (X, x_0)$ is a based covering space. Then we have a short exact sequence of groups given by 
+	Suppose that $p : (\wh{X}, \wh{x}_0) \epi (X, x_0)$ is a Galois based covering space with $\wh{X}$ connected. Then we have a short exact sequence of groups given by 
 	\[
 		\begin{tikzcd}
 			1 \rar & \pi_1(\wh{X}, \wh{x}_0) \rar & \pi_1(X, x_0) \rar & \Aut(\wh{X}/X) \rar &  1.
@@ -80,7 +80,7 @@ We then wish to consider a separable closure $\ol{K}/K$.
 
 \begin{thm}
 	\label{thm:fet_HES}
-	Let $S$ be a connected $K$-scheme, and $\ol{S} = S_{\ol{K}}$ its base change to the separable closure $\ol{K}$ of $K$, with base change morphism $\phi : \ol{S} \epi S$. Let $\ol{s}$ be a geometric point of $S$, which may also be considered a geometric point of $\ol{S}$. Suppose that either of the following equivalent conditions are true:
+	Let $S$ be a connected $K$-scheme, and $\ol{S} = S_{\ol{K}}$ its base change to the separable closure $\ol{K}$ of $K$, with base change morphism $\phi : \ol{S} \epi S$. Let $\ol{s}$ be a geometric point of $S$, which may also be considered a geometric point of $\ol{S}$. Suppose that either of the following conditions are true:
 	\begin{enumerate}[(i)]
 		\item $S$ is quasicompact\footnote{i.e. $S$ is compact as a topological space} and $\ol{S}$ is \emph{integral} (i.e. both reduced\footnote{i.e. the all of the stalks of $\ints_{S}$ do not have nilpotents} and irreducible\footnote{i.e. if $S = C_1 \sqcup C_2$ for two closed sets, then one of the $C_i$ is empty}); or
 		\item $S$ is quasicompact and quasiseparated\footnote{i.e. the map $S \to S \times_{\Z} S$ is has compact preimages of affine charts of $S \times_{\Z} S$} (e.g. $S$ is locally Noetherian), and $\ol{S}$ is connected.
@@ -139,7 +139,7 @@ Consequently, Theorem \ref{thm:fet_HES} induces an outer action of $\Gal(\ol{K}/
 	\[
 		H_1^{\text{B}}(S_{\C}^\an, \Q) \times H^1_{\text{dR}}(S_{\C}^\an, \Q) \longrightarrow \C;\,\, (\gamma, \omega) \mapsto \int_{\gamma}\omega
 	\]
-	induces a bilinear pairing between the Betti homology and the de Rham cohomology, and we can define a complex matix called the \bemph{period matrix} from this pairing. The determinant $\Omega$ of this matrix is called the \bemph{period} of our motive, which describes this bilinear pairing. In our case, the computation ($\clubsuit$) actually tells us that the determinant of the period matrix of $\Z(1)$ is $\Omega_{\Z(1)} = 2\pi i$, and similarly $\Omega_{\Z(n)} = (2 \pi i)^n$. The \emph{Deligne conjecture} (which in the case of $\Z(n)$ is known) says that if $M$ is a motive with coefficients in a number field $F$, and $\rho$ and $\Omega$ denote the Galois representation and period of $M$ (resp.), then under certain conditions we may write 
+	induces a bilinear pairing between the Betti homology and the de Rham cohomology, and we can define a complex matix called the \bemph{period matrix} from this pairing. The determinant $\Omega$ of this matrix is called the \bemph{period} of our motive, which describes this bilinear pairing. In our case, the computation ($\clubsuit$) actually tells us that the determinant of the period matrix of $\Z(1)$ is $\Omega_{\Z(1)} = 2\pi i$, and similarly $\Omega_{\Z(n)} = (2 \pi i)^n$ for all $n \in 2\N$. The \emph{Deligne conjecture} (which in the case of $\Z(n)$ is known) says that if $M$ is a motive with coefficients in a number field $F$, and $\rho$ and $\Omega$ denote the Galois representation and period of $M$ (resp.), then under certain conditions we may write 
 	\[
 		L(\rho) = L^{\mathrm{alg}}(\rho)\Omega,
 	\]
@@ -204,7 +204,7 @@ Consequently, Theorem \ref{thm:fet_HES} induces an outer action of $\Gal(\ol{K}/
 	\[
 		\rho_E(\sigma)^\mathsf{T} J \rho_E(\sigma) = \chi(\sigma) J,\quad \forall \sigma \in \Gal(\ol{\Q}/\Q),
 	\]
-	where $\chi : \Gal(\ol{\Q}/\Q) \to \wh{\Z}^\times$ is the cyclotomic character. However, the $2 \times 2$ case is special, since we see that for any $g = \quickmatrix{a & b \\ c & d} \in \GL_2(\wh{\Z})$ we have
+	where $\chi : \Gal(\ol{\Q}/\Q) \to \wh{\Z}^\times$ is the cyclotomic character. However, the $2 \times 2$ case is special, since we see that for any $g = \quicksmallmatrix{a & b \\ c & d} \in \GL_2(\wh{\Z})$ we have
 	\[
 		g^\mathsf{T} J g =  \quickmatrix{a & c \\ b & d} \quickmatrix{0 & 1 \\ -1 & 0} \quickmatrix{a & b \\ c & d} = \quickmatrix{0 & ad - bc \\ bc - ad & 0} = \det (g) J,
 	\]
@@ -224,7 +224,7 @@ Consequently, Theorem \ref{thm:fet_HES} induces an outer action of $\Gal(\ol{K}/
 \label{subsubsec:8_4_1_FLT}
 The discussion so far allows us to (vaguely) explain one of the most celebrated results of 20th century mathematics: Andrew Wiles' celebrated proof of the Modularity Theorem, which he used to prove Fermat's Last Theorem. The focus is on the \bemph{$p$-adic representations} attached to an elliptic curve, i.e. restricting the action of $G_{\ol{\Q}}$ to act on the $\mathrm{Ta}_p(E)$ which is just the pro-$p$ part of $\mathrm{Ta}(E) = \pi_1^{\et}(E_{\ol{k}})$.\\
 
-The proof relies on the theory of (weight 2) \bemph{modular forms}, i.e. holomorphic functions $f: \mathbb{H}_2 \to \C$ satisfying some growth conditions such that, for all $(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}) \in \SL_2(\Z)$, we have  
+The proof relies on the theory of (weight 2) \bemph{modular forms}, i.e. holomorphic functions $f: \mathbb{H}_2 \to \C$ satisfying some growth conditions such that, for all $\quicksmallmatrix{a & b \\ c & d} \in \SL_2(\Z)$, we have  
 \[
 	f \left(\frac{a \tau + b}{c \tau + d}\right) = (c\tau + d)^2 f(\tau)
 \]
