@@ -1,0 +1,257 @@
+\linksection{Outer Galois actions and some rad examples}
+\label{sec:8_outer_Galois_actions}
+\paragraph{Speaker:} \emph{Mark Chambers}
+
+The aim of this section will be to show how to construct (continuous) Galois representations from \'etale fundamental groups in a canonical way. To do this, we will once again turn back to the theory of covering spaces for inspiration, and then we will apply 
+
+\subsection{The homotopy exact sequence in the classical case}
+\label{subsec:8_1_HES}
+Let $p : \wh{X} \epi X$ be a continuous surjection between two topological spaces.
+
+\begin{defn}
+	We say that $p$ is a \bemph{Serre fibration} if it satisfies the \emph{homotopy lifting property} (i.e. the consequence of Theorem \ref{thm:HLP}) for all CW-complexes.
+\end{defn}
+
+By Theorem \ref{thm:HLP}, all covering spaces are Serre fibrations.
+
+\begin{thm}[Homotopy exact sequence]
+	\label{thm:HES}
+	Suppose that $p : (\wh{X}, \wh{x}_0) \epi (X, x_0)$ is a based Serre fibration. Then there exists a long exact sequence of pointed sets 
+	\[
+		\begin{tikzcd}
+			\cdots \rar & \pi_n(p^{-1}[\{x_0\}]) \rar & \pi_n(\wh{X}, \wh{x}_0) \rar & \pi_n(X, x_0) \rar & \cdots
+		\end{tikzcd}
+	\]
+	where in degrees $n \geq 1$ all of the maps are homomorphisms.
+\end{thm}
+
+When $p: \wh{X} \epi X$ is a covering space, we know that $p^{-1}[\{x_0\}]$ is discrete, and thus its homotopy groups $\pi_n$ vanish in degree $n \geq 1$, and its $\pi_0$ is just itself. So we get an exact sequence 
+\[
+	\begin{tikzcd}
+		1 \rar & \pi_1(\wh{X}, \wh{x}_0) \rar & \pi_1(X, x_0) \rar["\partial"] & p^{-1}[\{x_0\}] \rar & \pi_0(\wh{X}, \wh{x}_0) \rar & \pi_0(X, x_0) \rar & 1
+	\end{tikzcd}
+\]
+where the boundary map $\partial$ is given by $\partial[\gamma] := [\gamma] \cdot x_0$ under the monodromy action. If we assume that $\wh{X}$ is additionally path-connected (thus so too is $X$) and $p$ is Galois, we see that $\pi_0's$ both vanish and we may associate $p^{-1}[\{x_0\}]$ with $\Aut(\wh{X}/X)$ as a set, so...
+
+\begin{cor}
+	\label{cor:HES_cover}
+	Suppose that $p : (\wh{X}, \wh{x}_0) \epi (X, x_0)$ is a based covering space. Then we have a short exact sequence of groups given by 
+	\[
+		\begin{tikzcd}
+			1 \rar & \pi_1(\wh{X}, \wh{x}_0) \rar & \pi_1(X, x_0) \rar & \Aut(\wh{X}/X) \rar &  1.
+		\end{tikzcd}
+	\]
+\end{cor}
+
+Since we haven't defined `higher \'etale homotopy groups', our best chance at recreating this in the \'etale setting would be to recreate the sequence of Corollary \ref{cor:HES_cover}.
+
+\subsection{The homotopy exact sequence for \texorpdfstring{$\Fet_S$}{FetS}}
+Let $S$ be a connected scheme, $\phi : X \epi S$ a Galois finite \'etale cover, and choose geometric basepoints 
+\[
+	\begin{tikzcd}
+		& X \dar["\phi", two heads] \\
+		\Spec(\Omega) \ar[ru, "\ol{x}"] \rar["\ol{s}"'] & S
+	\end{tikzcd}
+\]
+Recall from Theorem \ref{thm:cgt_fet} that we get a canonical short exact sequence 
+\[
+	\begin{tikzcd}
+		1 \rar & \pi_1^{\et}(X, \ol{x}) \rar["\phi_*"] & \pi_1^{\et}(S, \ol{s}) \rar & \Aut(X/S)^\op \rar & 1
+	\end{tikzcd}
+\]
+We're particularly interested in the case of \emph{base change}. That is, if $S$ is additionally a $K$-scheme, for some field $K$, then we are interested in the map $\phi : S_L \epi S$, where $L/K$ is a finite extension and $S_L := S \times_K \Spec(L)$.
+
+\begin{fact}
+	Let $K$ be a field and $S$ a $K$-scheme.
+	\begin{itemize}
+		\item If $L/K$ is a finite separable extension, then the base change $\phi: S_L \epi S$ is a finite \'etale cover;
+		\item If $L/K$ is a finite Galois extension, then the base change $\phi: S_L \epi S$ is a Galois finite \'etale cover.
+	\end{itemize}
+\end{fact}
+
+Fix some connected $K$-scheme $S$, and some finite Galois $L/K$ such that $S_L$ is connected. Let $\phi : S_L \epi S$ denote the associated Galois finite \'etale cover. Then our short exact sequence looks like ...
+\[
+	\begin{tikzcd}
+		1 \rar & \pi_1^{\et}(S_L, \ol{s}) \rar["\phi_*"] & \pi_1^{\et}(S, \ol{s}) \rar & \Gal(L/K) \rar & 1
+	\end{tikzcd}
+\]
+
+We then wish to consider a separable closure $\ol{K}/K$.
+
+\begin{thm}
+	\label{thm:fet_HES}
+	Let $S$ be a connected $K$-scheme, and $\ol{S} = S_{\ol{K}}$ its base change to the separable closure $\ol{K}$ of $K$, with base change morphism $\phi : \ol{S} \epi S$. Let $\ol{s}$ be a geometric point of $S$, which may also be considered a geometric point of $\ol{S}$. Suppose that either of the following equivalent conditions are true:
+	\begin{enumerate}[(i)]
+		\item $S$ is quasicompact\footnote{i.e. $S$ is compact as a topological space} and $\ol{S}$ is \emph{integral} (i.e. both reduced\footnote{i.e. the all of the stalks of $\ints_{S}$ do not have nilpotents} and irreducible\footnote{i.e. if $S = C_1 \sqcup C_2$ for two closed sets, then one of the $C_i$ is empty}); or
+		\item $S$ is quasicompact and quasiseparated\footnote{i.e. the map $S \to S \times_{\Z} S$ is has compact preimages of affine charts of $S \times_{\Z} S$} (e.g. $S$ is locally Noetherian), and $\ol{S}$ is connected.
+	\end{enumerate}
+	Then we have a short exact sequence of profinite groups of the form 
+	\[
+		\begin{tikzcd}
+			1 \rar & \pi_1^{\et}(\ol{S}, \ol{s}) \rar["\phi_*"] & \pi_1^{\et}(S, \ol{s}) \rar & \Gal(\ol{K}/K) \rar & 1.
+		\end{tikzcd}
+	\]
+\end{thm}
+\begin{proof}
+	Omitted; see \cite[Prop. 5.6.1]{szamuely09}.
+\end{proof}
+
+\subsection{The outer Galois action}
+Suppose that we have a short exact sequence 
+\[
+	\begin{tikzcd}
+		1 \rar & N \rar & G \rar & Q \rar & 1
+	\end{tikzcd} \tag{$\dag$}
+\]
+of (topological) groups. Then we get a natural (continuous) action of $G$ on $N$ by conjugation (i.e. $g \cdot n := gng^{-1}$), and thus we get a map
+\[
+	\alpha : G \to \Aut(N); \, \alpha(g)n := gng^{-1}. 
+\]
+The image of $N \subseteq G$ under $\alpha$ is defined to be $\mathrm{Inn}(N)$, the \bemph{inner automorphisms} of $N$. Notably, $N$ is abelian if and only if $\mathrm{Inn}(N)$ is trivial. For each $q \in Q = G/N$, any lift $\wt{q} \in G$ defines an automorphism $\alpha(\wt{q}) \in \Aut(N)$, and different choice of $\wt{q} \in q N$ give us automorphisms which differ only by an inner automorphism. Thus, any sequence of the form ($\dag$) gives us a well-defined (continuous) homomorphism 
+\[
+	\ol{\alpha}: Q \to \Aut(N)/\mathrm{Inn}(N) =: \mathrm{Out}(N),
+\]
+which we call an \bemph{outer action} of $Q$ on $N$. If $N$ is abelian, then outer actions on $N$ are honest-to-God actions, and so any sequence of the form ($\dag$) with $N$ abelian gives us a canonical action of $Q$ on $N$ via automorphisms (and if this is a sequence of topological groups then this action is continuous).\\
+
+Consequently, Theorem \ref{thm:fet_HES} induces an outer action of $\Gal(\ol{K}/K)$ on $\pi_1^{\et}(\ol{S}, \ol{s})$ when its conditions are satisified, called the \bemph{outer Galois action}. If $\pi_1^{\et}(\ol{S}, \ol{s})$ is abelian, this is a continuous group action by continuous automorphisms (with respect to the Krull topologies)! This makes \'etale fundamental groups of the form $\pi_1^{\et}(\ol{S}, \ol{s})$ examples of something called a \bemph{Galois module} when they are abelian, which number theorists care a lot about.
+
+\subsection{... and some rad examples}
+\begin{eg}
+	Let $S = \PP^1_{\Q} \setminus \{0, \infty\} = \Spec(\Q[x, x^{-1}])$. We have computed previously that $\pi_1^{\et}(S_{\C}) \cong \wh{\Z}$, and for the same reasons we see that $\pi_1^{\et}(S_{\ol{\Q}}) \cong \wh{\Z}$. So the base change morphism $\psi: S_{\ol{\Q}} \epi S$ gives us a continuous morphism
+	\[
+		\chi : \Gal(\ol{\Q}/\Q) \longrightarrow \Aut(\wh{\Z}) = \wh{\Z}^\times
+	\]
+	coming from the action on each $\pi_1^{\et}(S)/n\pi_1^{\et}(S) \cong \Aut(\phi_n)$, where $\phi_n: S \epi S$ is the finite \'etale cover induced by $\C[x, x^{-1}] \mono \C[t, t^{-1}];\, x \mapsto t^n$. We see that $\Aut(\phi_n)$ is generated by the map $\omega_n$ induced by the automorphism $t \mapsto \zeta_n t$, where $\zeta_n := e^{2 \pi i /n}$, which is clearly canonically isomorphic to the multiplicative group $G_{\Q} \cdot \zeta_n := \{\zeta_n^k \mid k \in (\Z/n\Z)^\times \}$ by $\omega_n^k \mapsto \zeta_n^k$.\\ 
+	
+	We can conclude from this (along with some non-trivial number theory) that $\chi(\sigma) = (a_n)_{n \in \N} \in \wh{\Z}^\times$, where each $a_n \in (\Z/n\Z)^\times$ is unique such that $\sigma \zeta_n = \zeta_n^{a_n}$. This $\chi$ is known in number theory as the \bemph{cyclotomic character} and is a very important Galois representation (it is the unique `interesting' 1-dimensional Galois representation). In fact, we can use this setup to hint at its `motivic' origin. \textcolor{red}{\textbf{Warning:}} The next bit gets quite advanced and is not really \emph{wholly} related, but it's a really cool fact!\\
+
+	Notice that the Betti homology $H_1(S_{\C}^\an, \Q) = \Q[\gamma]$ is generated by (the cohomology class of) the anticlockwise loop $\gamma : [0,1] \to S_{\C}^\an;\, t \mapsto e^{2\pi i t}$, and the de Rham cohomology $H^1_\text{dR}(S_{\C}^\an, \Q) = \Q[\omega]$ is generated by (cohomology class of) the differential 1-form $\omega = z^{-1}\, \mathrm{d}z$. The Residue Theorem then tells us that 
+	\[
+		\int_\gamma \omega = 2\pi i. \tag{$\clubsuit$}
+	\]
+	This is related to the fact that $\zeta(n)/(2\pi i)^n$ is a rational number for all $n \in 2 \N$, where $\zeta : \C \to \C$ is the Riemann zeta function, and we will explain this motivically as follows. So far, we have associated the cyclotomic character $\chi$ to a `motive' called $\Z(1)$, the \bemph{Tate motive}. We similarly can attach each power $\chi^n$ to the $n$th tensor power of $\Z(1)$, denoted $\Z(n)$ (we will only look at $n \in 2\N$). Motives have three things associated to them: a Galois representation $\rho$, Betti homology $H_*^{\text{B}}$, and de Rham cohomology $H^*_{\text{dR}}$. In our case, this data is:
+	\begin{itemize}
+		\item \emph{Galois representation:} for $\Z(n)$, the associated Galois representation is the $n$th power $\chi^n$ of the cyclotomic character;
+		\item \emph{Betti homology:} the Betti homology of $\Z(1)$ is the rational Betti homology $H_*(S_{\C}^\an, \Q)$ of $S_{\C}^\an$;
+		\item \emph{de Rham cohomology:} the de Rham cohomology of $\Z(1)$ is the complex de Rham cohomology (with rational coefficients) $H^*_\text{dR}(S_{\C}^\an, \Q)$ of $S_{\C}^\an$.
+	\end{itemize}
+	For the Galois representation, we can associate a complex number $L(\rho)$ called the \bemph{$L$-value} of $\rho$; in our case (i.e. for $\Z(n)$ with $n \in \N$) this $L$-value is exactly $L(\chi^n) = \zeta(n)$, the value of the Riemann zeta function at $n$. For the (co)homology theories, the classical de Rham pairing 
+	\[
+		H_1^{\text{B}}(S_{\C}^\an, \Q) \times H^1_{\text{dR}}(S_{\C}^\an, \Q) \longrightarrow \C;\,\, (\gamma, \omega) \mapsto \int_{\gamma}\omega
+	\]
+	induces a bilinear pairing between the Betti homology and the de Rham cohomology, and we can define a complex matix called the \bemph{period matrix} from this pairing. The determinant $\Omega$ of this matrix is called the \bemph{period} of our motive, which describes this bilinear pairing. In our case, the computation ($\clubsuit$) actually tells us that the determinant of the period matrix of $\Z(1)$ is $\Omega_{\Z(1)} = 2\pi i$, and similarly $\Omega_{\Z(n)} = (2 \pi i)^n$. The \emph{Deligne conjecture} (which in the case of $\Z(n)$ is known) says that if $M$ is a motive with coefficients in a number field $F$, and $\rho$ and $\Omega$ denote the Galois representation and period of $M$ (resp.), then under certain conditions we may write 
+	\[
+		L(\rho) = L^{\mathrm{alg}}(\rho)\Omega,
+	\]
+	with $L^{\mathrm{alg}}(\rho) \in F$. In our case, $\Z(n)$ has coefficients in $\Q$ and satisfies the necessary criteria when $n \in 2\N$, and so we conclude that for all $k \in \N$ we have
+	\[
+		\frac{\zeta(2k)}{(2\pi i)^{2k}} \in \Q.
+	\]
+	In fact, one can show that 
+	\[
+		L^{\mathrm{alg}}(\chi^{2k}) := \frac{\zeta(2k)}{(2 \pi i)^{2k}} = \frac{B_{2k}}{2(2k)!},
+	\]
+	which goes some way to explaining why Bernoulli numbers end up controlling some automorphic things (e.g. congruences \`a la Herbrand-Ribet)
+\end{eg}
+
+
+\begin{eg}
+	Let $A_{/k}$ be a $g$-dimensional abelian variety over a field $k$, assumed to be characteristic zero for simplicity, and let $\ol{k}/k$ be an algebraic closure. Per Section \ref{subsec:6_3_abelian_varieties}, we know that $\pi_1^{\et}(A_{\ol{k}})$ is canonically isomorphic to $\mathrm{Ta}(A)$, which one can show is itself isomorphic to $\wh\Z^{2g}$. The outer Galois action in this case gives us a Galois representation
+	\[
+		\rho_A : \Gal(\ol{k}/k) \longrightarrow \GL_{2g}(\wh\Z).
+	\]
+	This coincides with the canonical action of $\Gal(\ol{k}/k)$ on $\mathrm{Ta}(A)$, but what more can we say about $\rho_A$? To the abelian variety $A$, we can canonically associate another abelian variety $A^\vee_{/k}$ called its \bemph{dual abelian variety} in such a way that $(A^\vee)^\vee = A$ (the construction of such a dual is outside the scope of this seminar), along with a pairing 
+	\[
+		e : \mathrm{Ta}(A) \times \mathrm{Ta}(A^\vee) \longrightarrow \wh{\Z}(1)
+	\]
+	induced by pairings $e_n : A(\ol{k})[n] \times A^\vee(\ol{k})[n] \to \mu_n(\ol{k})$. Such a pairing $e$ is called the \bemph{Weil pairing} on $\mathrm{Ta}(A)$. We see that for any $\sigma \in \Gal(\ol{k}/k)$ and any $a \in \mathrm{Ta}(A), b \in \mathrm{Ta}(A^\vee)$, we have
+	\[
+		e(\rho_A(\sigma)a, \rho_A(\sigma)b) = \chi(\sigma) e(a,b), \tag{$\ddag$}
+	\]
+	where $\chi : \Gal(\ol{k}/k) \to \wh{\Z}^\times$ is the cyclotomic character from the previous example.
+
+	\begin{fact}
+		All abelian varieties admit a $k$-isogeny $\lambda : A \to A^\vee$ such that the pairing 
+		\[
+			e^\lambda : \mathrm{Ta}(A) \times \mathrm{Ta}(A) \longrightarrow \wh{\Z}(1)
+		\]
+		given by $e^\lambda (a,a') := e(a, \lambda a')$ is alternating, and is non-degenerate on tensoring with $\Q$. Such an isogeny $\lambda : A \to A^\vee$ is called a \bemph{polarisation}, and is not unique.
+	\end{fact}
+
+	Letting $\A_f := \wh{\Z} \otimes \Q$ (these are the \bemph{finite ad\`eles} of $\Q$), we conclude that for any such $\lambda$, $e^\lambda$ defines a non-degenerate, alternating bilinear form on $\mathrm{Ta}(A) \otimes \Q \cong \A_f^{2g}$, and so by ($\ddag$) the image of $\rho_A \otimes \Q$ lands in the \bemph{symplectic similitude group} 
+	\[
+		\mathrm{GSp}_{2g}(\A_f; e^\lambda) := \left\{g \in \GL_{2g}(\A_f) \,\,\middle|\,\, e^\lambda (ga, ga') = \alpha(g) e^\lambda(a,a'), \, \alpha(g) \in \A_f \right\}
+	\]
+	with respect to this symplectic form $e^\lambda$. Since $\Gal(\ol{k}/k)$ is profinite (hence compact), we conclude that $\rho_A \otimes \Q$ has image given by a compact subgroup of $\mathrm{GSp}_{2g}(\A_f; e^\lambda)$. \\
+
+	A polarisation $\lambda : A \to A^\vee$ which is an isomorphism of abelian varieties is called a \bemph{principal polarisation} of $A$. When $A$ admits a principal polarisation, the associated Weil pairing $e^\lambda$ on $\mathrm{Ta}(A)$ is unimodular, and thus we can change basis of $\mathrm{Ta}(A)$ so that we get
+	\[
+		\rho_A : \Gal(\ol{k}/k) \longrightarrow \mathrm{GSp}_{2g}(\wh\Z),
+	\]
+	and in particular $\im(\rho_A)$ is a compact subgroup of $\mathrm{GSp}_{2g}(\wh\Z)$.
+\end{eg}
+
+\begin{eg}
+	Expanding on the previous example, let $E_{/\Q}$ be an elliptic curve with $\Delta_E \neq 0$. We have seen that these are abelian varieties of dimension $1$, and in fact it is known that all elliptic curves are self-dual (i.e. $E^\vee = E$), so our associated Galois representation is of the form
+	\[
+		\rho_E : \Gal(\ol{\Q}/\Q) \longrightarrow \GL_{2g}(\wh\Z).
+	\]
+	Clearly, the identity map $\id : E \to E$ is a principal polarisation, and thus the Weil pairing $e : \mathrm{Ta}(E) \times \mathrm{Ta}(E) \to \wh{\Z}(1)$ defines an alternating, non-degenerate, unimodular bilinear form on $\wh{\Z}^2$. In particular, since $\mathrm{Ta}(E)$ does not have a canonical $\wh{\Z}$-basis, we may choose a $\wh{\Z}$-basis such that the Weil pairing on $\mathrm{Ta}(E)$ is the standard symplectic form on $\wh{\Z}^2$, with matrix 
+	\[
+		J = \quickmatrix{0 & 1 \\ -1 & 0}.
+	\]	
+	Consequently, a basis for $\mathrm{Ta}(E)$ may be chosen such that $\rho_E$ satisfies 
+	\[
+		\rho_E(\sigma)^\mathsf{T} J \rho_E(\sigma) = \chi(\sigma) J,\quad \forall \sigma \in \Gal(\ol{\Q}/\Q),
+	\]
+	where $\chi : \Gal(\ol{\Q}/\Q) \to \wh{\Z}^\times$ is the cyclotomic character. However, the $2 \times 2$ case is special, since we see that for any $g = \quickmatrix{a & b \\ c & d} \in \GL_2(\wh{\Z})$ we have
+	\[
+		g^\mathsf{T} J g =  \quickmatrix{a & c \\ b & d} \quickmatrix{0 & 1 \\ -1 & 0} \quickmatrix{a & b \\ c & d} = \quickmatrix{0 & ad - bc \\ bc - ad & 0} = \det (g) J,
+	\]
+	and so $\mathrm{GSp}_2 = \GL_2$, and the similitude character is always given by determinant. So while the fact that the image of $\rho_E$ lies in $\mathrm{GSp}_2$ is \emph{not} particularly, we do see that we must necessarily have $\det \rho_E (\sigma) = \chi(\sigma)$. So, we conclude...
+\end{eg}
+
+\begin{thm}
+	\label{thm:gal_rep_ell_curve_det_chi}
+	Let $E_{/\Q}$ be an elliptic curve, and $\rho_E : G_{\ol{\Q}} \to \GL_2(\wh{\Z})$ its associated Galois representation. The determinant of $\rho_E$ is exactly the cyclotomic character, $\det \rho_E = \chi : G_{\ol{\Q}} \to \wh{\Z}^\times$.
+\end{thm}
+
+\begin{rmk}
+	By decomposing $\wh{\Z} = \prod_p \Z_p$, we can turn our representation $\rho_{E}$ into $p$-adic representations $\rho_{E, p}$ for each prime number $p$. We can additionally show that, for almost all primes $p$, $\rho_{E, p}$ is an \emph{irreducible} representation (i.e. it is not a sum of two 1-dimensionals), along with some other properties (e.g. ordinarity, Steinberg condition, etc.). Galois representations satisfying these properties will be called \bemph{elliptic-type}.
+\end{rmk}
+
+\subsubsection{A fun aside on Fermat's Last Theorem}
+\label{subsubsec:8_4_1_FLT}
+The discussion so far allows us to (vaguely) explain one of the most celebrated results of 20th century mathematics: Andrew Wiles' celebrated proof of the Modularity Theorem, which he used to prove Fermat's Last Theorem. The focus is on the \bemph{$p$-adic representations} attached to an elliptic curve, i.e. restricting the action of $G_{\ol{\Q}}$ to act on the $\mathrm{Ta}_p(E)$ which is just the pro-$p$ part of $\mathrm{Ta}(E) = \pi_1^{\et}(E_{\ol{k}})$.\\
+
+The proof relies on the theory of (weight 2) \bemph{modular forms}, i.e. holomorphic functions $f: \mathbb{H}_2 \to \C$ satisfying some growth conditions such that, for all $(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}) \in \SL_2(\Z)$, we have  
+\[
+	f \left(\frac{a \tau + b}{c \tau + d}\right) = (c\tau + d)^2 f(\tau)
+\]
+for all $\tau \in \mathbb{H}_2$. To a certain class of modular forms (the `newforms'), we may associate Galois representations $\rho_{f, p} : G_{\ol{\Q}} \to \GL_2(\Z_p)$, and these are also elliptic-type representations. Since the elliptic-type representations contain both all representations attached to elliptic curves and those attached to modular forms, we can ask what is the extent of the overlap? An elliptic curve $E_{/\Q}$ is said to be \bemph{modular} if its Galois representations $\rho_{E, p}$ all arise from modular forms in this way. We may then state the modularity theorem ...
+
+\begin{thm}[Modularity Theorem]
+	Every elliptic curve over $\Q$ is modular.
+\end{thm}
+
+In reality, Wiles originally only proved this for a certain class of elliptic curves (semistable elliptic curves), though the statement is now known to be true in full generality. The way he went about doing it was (very very roughly) as follows:
+\begin{itemize}
+	\item Take an elliptic curve and look at its associated Galois representation at $p$, say $\rho_p = \rho_{E, p}$;
+	\item Reduce this modulo $p$ to get $\ol{\rho}_p : G_{\ol{\Q}} \to \GL_2(\ol{\F_p})$;
+	\item Prove an \bemph{$R=\mathbb{T}$ theorem} for $\ol{\rho}_p$, i.e. show that all elliptic-type Galois representations which reduce to $\ol{\rho}_p$ modulo $p$ arise from modular forms;
+	\item Since $\rho_{p}$ reduces to $\ol{\rho}_p$, it must be modular itself. Thus $E$ is modular!
+\end{itemize} 
+
+Why does this even prove Fermat's Last Theorem? Well, suppose that $n\geq 3$ and $a,b,c \in \Z$ are nonzero integers such that 
+\[
+	a^n + b^n = c^n,
+\]
+which Fermat's Last Theorem forbids. Then we can associate a curve 
+\[
+	E_{a,b} : y^2 = x(x-a^n)(x-b^n),
+\]
+which may be shown to define an elliptic curve known as a \emph{Frey curve}. Then results of Frey, Ribet, and Serre show that such a Frey curve would be semistable, but not modular, and thus would be a counterexample to the modularity theorem, and so as a Corollary we see...
+
+\begin{thm}[Fermat's Last Theorem]
+	Let $n \geq 3$. There are no integers $a,b,c \in \Z$ such that $a^n + b^n = c^n$ and $abc \neq 0$.
+\end{thm}
